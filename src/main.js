@@ -1,4 +1,8 @@
 import { getEncoding } from 'js-tiktoken';
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
 
 const ENCODINGS = [
   { value: 'cl100k_base', label: 'cl100k_base (GPT-4, GPT-3.5-turbo)' },
