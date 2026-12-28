@@ -86,12 +86,12 @@ function renderResults(result) {
       </div>
     </div>
 
-    <div class="tokens-container">
+    <div class="card tokens-container">
       <h3>Visual Tokens</h3>
       <div class="tokens-visual">${tokensVisual || '<span style="color:#888">No tokens</span>'}</div>
 
       <h3>Token Details</h3>
-      <div class="token-list">${tokenRows || '<div style="color:#888;padding:10px">No tokens</div>'}</div>
+      <div class="token-list">${tokenRows || '<div style="color:#888;padding:16px">No tokens</div>'}</div>
     </div>
   `;
 }
@@ -105,19 +105,21 @@ function updateResults() {
 function init() {
   // Render initial layout
   document.getElementById('app').innerHTML = `
-    <div class="controls">
-      <label for="encoding">Encoding</label>
-      <select id="encoding">
-        ${ENCODINGS.map(e => `<option value="${e.value}">${e.label}</option>`).join('')}
-      </select>
-    </div>
+    <div class="card">
+      <div class="controls">
+        <label for="encoding">Encoding</label>
+        <select id="encoding">
+          ${ENCODINGS.map(e => `<option value="${e.value}">${e.label}</option>`).join('')}
+        </select>
+      </div>
 
-    <div class="controls">
-      <label for="text">Text to tokenize</label>
-      <textarea id="text" placeholder="Enter text to visualize tokens...">Hello, world! How are you today?</textarea>
-    </div>
+      <div class="controls">
+        <label for="text">Text to tokenize</label>
+        <textarea id="text" placeholder="Enter text to visualize tokens...">Hello, world! How are you today?</textarea>
+      </div>
 
-    <button id="visualize-btn">Visualize Tokens</button>
+      <button id="visualize-btn">Visualize Tokens</button>
+    </div>
 
     <div id="results"></div>
   `;
