@@ -33,7 +33,7 @@ function escapeHtml(text) {
 
 function visualize(text) {
   if (!encoder || !text) {
-    return { tokens: [], html: '', count: 0 };
+    return { tokens: [], count: 0, chars: 0 };
   }
 
   const tokens = encoder.encode(text);
@@ -56,7 +56,7 @@ function visualize(text) {
   };
 }
 
-function render(result) {
+function renderResults(result) {
   const tokensVisual = result.tokens
     .map(t => `<span class="token" style="background:${t.color}" title="ID: ${t.id}">${escapeHtml(t.text)}</span>`)
     .join('');
@@ -71,18 +71,6 @@ function render(result) {
     .join('');
 
   return `
-    <div class="controls">
-      <label for="encoding">Encoding</label>
-      <select id="encoding">
-        ${ENCODINGS.map(e => `<option value="${e.value}" ${e.value === currentEncoding ? 'selected' : ''}>${e.label}</option>`).join('')}
-      </select>
-    </div>
-
-    <div class="controls">
-      <label for="text">Text to tokenize</label>
-      <textarea id="text" placeholder="Enter text to visualize tokens...">${escapeHtml(document.getElementById('text')?.value || 'Hello, world! How are you today?')}</textarea>
-    </div>
-
     <div class="stats">
       <div class="stat">
         <div class="stat-value">${result.count}</div>
@@ -108,29 +96,50 @@ function render(result) {
   `;
 }
 
-function update() {
-  const text = document.getElementById('text')?.value || 'Hello, world! How are you today?';
+function updateResults() {
+  const text = document.getElementById('text')?.value || '';
   const result = visualize(text);
-  document.getElementById('app').innerHTML = render(result);
-  attachListeners();
-}
-
-function attachListeners() {
-  document.getElementById('text')?.addEventListener('input', update);
-  document.getElementById('encoding')?.addEventListener('change', (e) => {
-    currentEncoding = e.target.value;
-    encoder = getEncoding(currentEncoding);
-    update();
-  });
+  document.getElementById('results').innerHTML = renderResults(result);
 }
 
 function init() {
+  // Render initial layout
+  document.getElementById('app').innerHTML = `
+    <div class="controls">
+      <label for="encoding">Encoding</label>
+      <select id="encoding">
+        ${ENCODINGS.map(e => `<option value="${e.value}">${e.label}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="controls">
+      <label for="text">Text to tokenize</label>
+      <textarea id="text" placeholder="Enter text to visualize tokens...">Hello, world! How are you today?</textarea>
+    </div>
+
+    <button id="visualize-btn">Visualize Tokens</button>
+
+    <div id="results"></div>
+  `;
+
+  // Initialize encoder
   try {
     encoder = getEncoding(currentEncoding);
-    update();
   } catch (err) {
-    document.getElementById('app').innerHTML = `<div class="loading">Error loading tokenizer: ${err.message}</div>`;
+    document.getElementById('results').innerHTML = `<div class="loading">Error: ${err.message}</div>`;
+    return;
   }
+
+  // Attach event listeners
+  document.getElementById('visualize-btn').addEventListener('click', updateResults);
+
+  document.getElementById('encoding').addEventListener('change', (e) => {
+    currentEncoding = e.target.value;
+    encoder = getEncoding(currentEncoding);
+  });
+
+  // Initial visualization
+  updateResults();
 }
 
 init();
