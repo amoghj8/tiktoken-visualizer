@@ -204,6 +204,74 @@
     button:active {
       transform: translateY(-1px);
     }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      flex: 1;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #888;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: none;
+      box-shadow: none;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #00d9ff 0%, #6c5ce7 100%);
+      color: white;
+      border-color: transparent;
+    }
+    /* Decoded text */
+    .decoded-text-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .decoded-text {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #55efc4;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      word-break: break-word;
+    }
+    /* Error */
+    .error-card {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: rgba(255, 107, 107, 0.3);
+      color: #ff6b6b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .error-icon {
+      width: 24px;
+      height: 24px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
     @media (max-width: 600px) {
       h1 { font-size: 1.8rem; }
       .stats { grid-template-columns: 1fr; }
