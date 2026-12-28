@@ -8,11 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "tiktoken": "^1.0.15"
+    "js-tiktoken": "^1.0.14"
   },
   "devDependencies": {
-    "vite": "^5.4.0",
-    "vite-plugin-wasm": "^3.3.0",
-    "vite-plugin-top-level-await": "^1.4.4"
+    "vite": "^5.4.0"
   }
 }

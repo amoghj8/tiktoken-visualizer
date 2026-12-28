@@ -1,4 +1,4 @@
-import { get_encoding } from 'tiktoken';
+import { getEncoding } from 'js-tiktoken';
 
 const ENCODINGS = [
   { value: 'cl100k_base', label: 'cl100k_base (GPT-4, GPT-3.5-turbo)' },
@@ -41,8 +41,7 @@ function visualize(text) {
 
   for (let i = 0; i < tokens.length; i++) {
     const tokenId = tokens[i];
-    const tokenBytes = encoder.decode(new Uint32Array([tokenId]));
-    const tokenText = new TextDecoder().decode(tokenBytes);
+    const tokenText = encoder.decode([tokenId]);
     tokenData.push({
       id: tokenId,
       text: tokenText,
@@ -120,15 +119,14 @@ function attachListeners() {
   document.getElementById('text')?.addEventListener('input', update);
   document.getElementById('encoding')?.addEventListener('change', (e) => {
     currentEncoding = e.target.value;
-    encoder?.free();
-    encoder = get_encoding(currentEncoding);
+    encoder = getEncoding(currentEncoding);
     update();
   });
 }
 
-async function init() {
+function init() {
   try {
-    encoder = get_encoding(currentEncoding);
+    encoder = getEncoding(currentEncoding);
     update();
   } catch (err) {
     document.getElementById('app').innerHTML = `<div class="loading">Error loading tokenizer: ${err.message}</div>`;
