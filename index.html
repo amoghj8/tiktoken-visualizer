@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiktoken Visualizer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      color: #00d9ff;
+    }
+    .controls {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #16213e;
+      color: #eee;
+      font-size: 16px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .stats {
+      background: #16213e;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: flex;
+      gap: 30px;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00d9ff;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: #888;
+    }
+    .tokens-container {
+      background: #16213e;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .tokens-visual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .token {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .token:hover {
+      transform: scale(1.1);
+    }
+    .token-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .token-row {
+      display: flex;
+      padding: 8px;
+      border-bottom: 1px solid #333;
+      font-family: monospace;
+    }
+    .token-row:hover {
+      background: #1a1a2e;
+    }
+    .token-id {
+      width: 80px;
+      color: #00d9ff;
+    }
+    .token-text {
+      flex: 1;
+      color: #ffd700;
+    }
+    .token-bytes {
+      color: #888;
+      font-size: 12px;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tiktoken Visualizer</h1>
+
+  <div id="app">
+    <div class="loading">Loading tokenizer...</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
